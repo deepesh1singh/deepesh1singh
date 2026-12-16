@@ -1,8 +1,0 @@
-{
-  "name": "deepesh-github-profile",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "generate": "node scripts/generate.js"
-  }
-}
