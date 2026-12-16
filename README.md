@@ -10,50 +10,185 @@ I build and evaluate systems across **LLM inference, agentic AI, large-scale dat
 
 ## What I work on
 
-- **AI / ML Engineering:** PyTorch, TensorFlow, scikit-learn, model training and evaluation, feature engineering, NLP, speech ML, anomaly detection.
-- **LLM Systems:** Transformer inference, KV caching, continuous batching, paged memory, serving, profiling, LLM evaluation, RAG and agentic workflows.
-- **Data Engineering:** PySpark, Databricks, Delta Lake, medallion architecture, streaming, data quality, ML pipelines and analytics.
-- **Backend & Distributed Systems:** Python, C++, FastAPI, Node.js, REST APIs, TCP/UDP, concurrency, multithreading, shared memory, persistence and replication.
-- **Performance Engineering:** GPU benchmarking, latency/throughput analysis, memory profiling, cache optimization, RISC-V and gem5.
-- **Algorithms & Problem Solving:** Data structures, algorithms, approximate nearest-neighbour search and competitive programming.
+<div align="left">
+
+**01 · AI & Machine Learning**  
+Model development, deep learning, NLP, speech intelligence, anomaly detection and rigorous model evaluation.
+
+**02 · LLM & Agentic Systems**  
+Transformer inference, KV caching, continuous batching, RAG, tool-using agents, LLM-as-a-judge and AI safety.
+
+**03 · Data & ML Platforms**  
+Distributed processing, streaming ingestion, lakehouse architecture, feature pipelines and production-oriented analytics.
+
+**04 · Backend & Distributed Systems**  
+API design, asynchronous services, concurrency, networking, persistence, replication and fault handling.
+
+**05 · Performance & Computer Systems**  
+GPU profiling, latency/throughput analysis, memory efficiency, cache optimization, RISC-V and gem5.
+
+**06 · Algorithms & Problem Solving**  
+Data structures, algorithm design, complexity analysis and competitive programming.
+
+</div>
 
 ## Selected projects
 
 ### AI, LLMs & Machine Learning
 
-| Project | What I built | Results / focus |
-|---|---|---|
-| [LLM Inference Engine](https://github.com/deepesh1singh/LLM-Inference-Engine) | From-scratch GPT-2 inference stack with KV cache, paged KV memory, continuous batching and asynchronous FastAPI serving. | **2.22×** decode speedup · **118×** batched throughput · **8.7×** lower KV memory · **11.1×** serving throughput; 122 tests. |
-| [vLLM vs Transformers Performance Lab](https://github.com/deepesh1singh/vLLM-vs-Transformers-Benchmark-Framework) | Reproducible benchmarking of Transformers and vLLM under static/continuous batching, heterogeneous prompts, streaming and concurrent workloads. | Measures TTFT, inter-token latency, throughput, GPU memory, power, energy and stability; length bucketing reduced padding from **57.8% to 5.3%**. |
-| [PromptGuard](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection) | Explainable rule layer + word/character TF-IDF classifiers + stacked hybrid detector exposed through FastAPI for RAG and agent guardrails. | **0.929 F1**, **0.978 ROC-AUC**, zero false positives on the documented test split; privacy-preserving traces. |
-| [Legal Document Verification](https://github.com/deepesh1singh/Legal-Document-Verification) | Three-stage neuro-symbolic pipeline converting US tax statutes into variables, predicates, rules and supporting spans; gold Prolog extraction and LLM-as-a-judge evaluation. | **29 statute units**, **193 variables**, **153 predicates**, **108 generated rules**, **190 gold rules**, **1,091 judged pairs**. |
-| [Scalable Big Data Analytics & AI Platform](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform) | End-to-end Databricks project processing 700K Yelp reviews: Auto Loader, PySpark, Delta Lake medallion layers, MLflow, model serving and a tool-calling LLM agent. | Join/workload optimization, sentiment modelling (**0.935 ROC-AUC** in project experiments), Unity Catalog functions and agent tools. |
-| [Agentic AI Financial Data Pipeline](https://github.com/deepesh1singh/Agentic-AI-Powered-Financial-Data-Pipeline) | LangChain/LangGraph agents for data-quality triage, schema evolution and pipeline orchestration over PySpark/Delta Lake workflows. | TDD-first transformations, pytest + Hypothesis, 40+ tests, audit trails and idempotent pipeline patterns. |
-| [Cross-Encoder Early-Exit Re-ranking](https://github.com/deepesh1singh/cross-encoder-early-exit-reranking) | Research implementation evaluating similarity-based early-exit strategies for transformer cross-encoder ranking. | In-domain/out-of-domain IR evaluation, BM25 candidates, model comparisons and inference-cost analysis. |
-| [Speech Emotion Recognition](https://github.com/deepesh1singh/Speech-Emotion-Recognition-using-CNN-on-Cross-Cultural-Audio-Data) | CNN speech-emotion classifier using European and Indian audio datasets, actor-aware splitting, mel-spectrogram features and test-time augmentation. | **86.52%** test accuracy across 9 emotion classes in the documented run. |
+<details open>
+<summary><strong>LLM Inference Engine</strong> · Transformer serving & GPU performance</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/LLM-Inference-Engine)
+
+Built a from-scratch GPT-2 inference stack with KV caching, paged KV memory, continuous batching and asynchronous FastAPI serving.
+
+**Measured results:** `2.22×` decode speedup · `118×` batched throughput · `8.7×` lower KV memory · `11.1×` serving throughput · 122 tests.
+</details>
+
+<details>
+<summary><strong>vLLM vs Transformers Performance Lab</strong> · Reproducible inference benchmarking</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/vLLM-vs-Transformers-Benchmark-Framework)
+
+Benchmarked Transformers and vLLM across static and continuous batching, heterogeneous prompts, streaming and concurrent workloads. Evaluated TTFT, inter-token latency, throughput, GPU memory, power, energy and stability.
+
+**Optimization highlight:** length bucketing reduced padding from `57.8%` to `5.3%`.
+</details>
+
+<details>
+<summary><strong>PromptGuard</strong> · Hybrid prompt-injection detection</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection)
+
+Combined explainable rules, word/character TF-IDF classifiers and a stacked hybrid detector, exposed through FastAPI for RAG and agent guardrails.
+
+**Evaluation:** `0.929 F1` · `0.978 ROC-AUC` · zero false positives on the documented test split.
+</details>
+
+<details>
+<summary><strong>Legal Document Verification</strong> · Neuro-symbolic AI & LLM evaluation</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/Legal-Document-Verification)
+
+Developed a three-stage pipeline that converts US tax statutes into variables, predicates, rules and supporting spans; also built gold Prolog extraction and LLM-as-a-judge evaluation.
+
+**Scale:** 29 statute units · 193 variables · 153 predicates · 108 generated rules · 190 gold rules · 1,091 judged pairs.
+</details>
+
+<details>
+<summary><strong>Scalable Big Data Analytics & AI Platform</strong> · 700K-review lakehouse</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform)
+
+Built an end-to-end Databricks workflow using Auto Loader, PySpark, Delta Lake medallion layers, MLflow, model serving and a tool-calling LLM agent.
+
+**Scale & evaluation:** 700,000 Yelp reviews · sentiment ROC-AUC `0.935` · optimized distributed joins and workload execution.
+</details>
+
+<details>
+<summary><strong>Agentic AI Financial Data Pipeline</strong> · Data-quality agents & orchestration</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/Agentic-AI-Powered-Financial-Data-Pipeline)
+
+Implemented LangChain/LangGraph agents for data-quality triage, schema evolution and PySpark/Delta Lake pipeline orchestration.
+
+**Engineering:** TDD-first transformations · pytest + Hypothesis · 40+ tests · audit trails · idempotent patterns.
+</details>
+
+<details>
+<summary><strong>Cross-Encoder Early-Exit Re-ranking</strong> · Efficient information retrieval</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/cross-encoder-early-exit-reranking)
+
+Explored similarity-based early-exit strategies for transformer cross-encoder ranking, including BM25 candidate generation, in-domain/out-of-domain evaluation and inference-cost analysis.
+</details>
+
+<details>
+<summary><strong>Speech Emotion Recognition</strong> · Cross-cultural speech ML</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/Speech-Emotion-Recognition-using-CNN-on-Cross-Cultural-Audio-Data)
+
+Built a CNN classifier using European and Indian audio datasets, actor-aware splits, mel-spectrogram features and test-time augmentation.
+
+**Documented result:** `86.52%` test accuracy across 9 emotion classes.
+</details>
 
 ### Systems, Backend & Performance Engineering
 
-| Project | What I built | Engineering focus |
-|---|---|---|
-| [Concurrent Key-Value Store](https://github.com/deepesh1singh/Concurrent-Key-Value-Store) | C++20 in-memory store with TCP protocol, thread pool, WAL, snapshots, TTL expiry, epoll I/O and leader–replica replication. | Concurrency, persistence, recovery, networking and memory management. |
-| [Limit Order Book Matching Engine](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine) | C++20 price-time-priority matching engine with advanced order types, concurrent ingestion, replay, statistics and benchmarking. | Correctness-first design, property-based fuzzing, sanitizers, latency percentiles and throughput testing. |
-| [High-Performance Financial Data Processing](https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing) | Compared Python, NumPy, Polars and C++ on trade/quote as-of joins and financial analytics with correctness validation. | At 2M trades, C++ was **15.5× faster** and used **3.7× less memory** than pure Python. |
-| [KTP KSocket: Reliable UDP Transport](https://github.com/deepesh1singh/Custom-Network-Transport-Protocol-with-Sliding-Window-over-UDP) | Socket-like reliable transport over UDP using sliding windows, ACKs, retransmissions, sequence numbers and shared-memory coordination. | Systems programming, POSIX IPC, threads, protocol design and fault handling. |
-| [Approximate Nearest-Neighbour Search](https://github.com/deepesh1singh/Approximate-Nearest-Neighbor-Search-Implementation-with-LSH-and-HNSW) | FAISS LSH and HNSW retrieval over ResNet-18 image embeddings, compared with exact L2 search. | Recall@k, query latency and index-build trade-offs. |
-| [Cache-Aware Optimization with gem5/RISC-V](https://github.com/deepesh1singh/Cache-Aware-Performance-Optimization-using-gem5-and-RISC-V) | Cache configuration sweeps and workload analysis using gem5, RISC-V benchmarks and automated result analysis. | Cache size/associativity, hit rates, execution time and Pareto trade-offs. |
+<details>
+<summary><strong>Concurrent Key-Value Store</strong> · C++20, networking & persistence</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/Concurrent-Key-Value-Store)
+
+Engineered an in-memory store with a TCP protocol, thread pool, write-ahead log, snapshots, TTL expiry, epoll I/O and leader–replica replication.
+
+**Focus:** concurrency · durability · recovery · networking · memory management.
+</details>
+
+<details>
+<summary><strong>Limit Order Book Matching Engine</strong> · Low-latency financial systems</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine)
+
+Implemented a C++20 price-time-priority matching engine with advanced order types, concurrent ingestion, replay, statistics and benchmarking.
+
+**Focus:** correctness-first design · property-based fuzzing · sanitizers · latency percentiles · throughput.
+</details>
+
+<details>
+<summary><strong>High-Performance Financial Data Processing</strong> · Python, Polars & C++</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing)
+
+Compared Python, NumPy, Polars and C++ on trade/quote as-of joins and financial analytics, with correctness validation.
+
+**At 2M trades:** C++ was `15.5×` faster and used `3.7×` less memory than pure Python.
+</details>
+
+<details>
+<summary><strong>KTP KSocket</strong> · Reliable transport over UDP</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/Custom-Network-Transport-Protocol-with-Sliding-Window-over-UDP)
+
+Built a socket-like reliable transport protocol using sliding windows, ACKs, retransmissions, sequence numbers and shared-memory coordination.
+
+**Focus:** POSIX IPC · multithreading · protocol design · fault handling.
+</details>
+
+<details>
+<summary><strong>Approximate Nearest-Neighbour Search</strong> · FAISS, LSH & HNSW</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/Approximate-Nearest-Neighbor-Search-Implementation-with-LSH-and-HNSW)
+
+Implemented LSH and HNSW retrieval over ResNet-18 image embeddings and compared them with exact L2 search.
+
+**Focus:** Recall@k · query latency · index-build trade-offs.
+</details>
+
+<details>
+<summary><strong>Cache-Aware Optimization with gem5/RISC-V</strong> · Architecture & profiling</summary>
+
+[Repository ↗](https://github.com/deepesh1singh/Cache-Aware-Performance-Optimization-using-gem5-and-RISC-V)
+
+Automated cache-configuration sweeps and workload analysis using gem5 and RISC-V benchmarks.
+
+**Focus:** cache size · associativity · hit rates · execution time · Pareto trade-offs.
+</details>
 
 ## More projects
 
-- [Hybrid CNN–LSTM Differential Distinguishers](https://github.com/deepesh1singh/Hybrid-CNN-LSTM-differential-distinguisher-for-ASCON-ACE-SIMECK-LLBC-and-future-ciphers) — neural distinguishers for reduced-round lightweight cipher permutations.
-- [Large-Scale Multi-Label Text Classification](https://github.com/deepesh1singh/Large-Scale-Multi-Label-Text-Classification-with-PyTorch) — sparse low-rank classification on Amazon-670K with optimizer comparisons.
-- [Machine Learning Model Comparison with PyTorch and Spark](https://github.com/deepesh1singh/Machine-Learning-Model-Comparison-using-PyTorch-and-Spark) — comparative ML experiments across deep learning and distributed processing.
-- [BankBrain Microservices Banking Backend](https://github.com/deepesh1singh/BankBrain-Cloud-Ready-Microservices-Banking-Backend) — FastAPI-based support agent, MCP server and agent-to-agent gateway integration tests.
-- [TaskQueue Server–Worker](https://github.com/deepesh1singh/TaskQueue-Server-Worker) — TCP task distribution with multiple workers and task recovery on disconnect.
-- [MiniSMTP](https://github.com/deepesh1singh/MiniSMTP) — concurrent SMTP-like client/server with mailbox persistence.
-- [High-Performance Cache & Memory Analysis](https://github.com/deepesh1singh/High-Performance-Cache-Optimization-and-Memory-Analysis) — loop interchange, cache blocking and CACTI-based cache analysis.
-- [Review AI: Resume & Interview Platform](https://github.com/deepesh1singh/AI-Powered-Resume-Analyzer-Interview-Prep-Platform) — React/Node.js/MongoDB application with Gemini-based resume analysis and interview preparation.
-- [Room-Aware Few-Shot WiFi CSI Adaptation](https://github.com/deepesh1singh/Room-Aware-Few-Shot-Adaptation-for-WiFi-CSI-Activity-Recognition) — cross-room adaptation pipeline with self-supervised representations and K-shot evaluation.
+A few more experiments and builds across research, systems and full-stack engineering:
+
+- **Cryptanalysis & ML:** [Hybrid CNN–LSTM Differential Distinguishers](https://github.com/deepesh1singh/Hybrid-CNN-LSTM-differential-distinguisher-for-ASCON-ACE-SIMECK-LLBC-and-future-ciphers) — neural distinguishers for reduced-round lightweight ciphers.
+- **Large-scale NLP:** [Multi-Label Text Classification](https://github.com/deepesh1singh/Large-Scale-Multi-Label-Text-Classification-with-PyTorch) — sparse low-rank learning on Amazon-670K.
+- **Distributed ML:** [PyTorch & Spark Model Comparison](https://github.com/deepesh1singh/Machine-Learning-Model-Comparison-using-PyTorch-and-Spark) — model experiments across deep learning and distributed processing.
+- **Microservices:** [BankBrain](https://github.com/deepesh1singh/BankBrain-Cloud-Ready-Microservices-Banking-Backend) — FastAPI support agent, MCP server and agent-to-agent gateway tests.
+- **Task scheduling:** [TaskQueue](https://github.com/deepesh1singh/TaskQueue-Server-Worker) — TCP task distribution, worker coordination and disconnect recovery.
+- **Networking:** [MiniSMTP](https://github.com/deepesh1singh/MiniSMTP) — concurrent SMTP-like client/server with mailbox persistence.
+- **Computer architecture:** [Cache & Memory Analysis](https://github.com/deepesh1singh/High-Performance-Cache-Optimization-and-Memory-Analysis) — loop interchange, cache blocking and CACTI analysis.
+- **Full-stack AI:** [Review AI](https://github.com/deepesh1singh/AI-Powered-Resume-Analyzer-Interview-Prep-Platform) — React, Node.js and MongoDB application for resume analysis and interview preparation.
+- **Applied ML:** [Room-Aware WiFi CSI Adaptation](https://github.com/deepesh1singh/Room-Aware-Few-Shot-Adaptation-for-WiFi-CSI-Activity-Recognition) — few-shot cross-room adaptation with self-supervised representations.
 
 ## 🧰 Technical Skills
 
@@ -138,20 +273,20 @@ I work across the stack — from model training and LLM applications to data pla
 
 ## Recent commits across my repositories
 
+A live-updating snapshot of recent public-repository work. Each short hash opens the corresponding commit.
+
 <!-- RECENT_ACTIVITY_START -->
-| Date (UTC) | Repository | Commit | Message |
-|---|---|---|---|
-| 2026-12-07 | [Legal-Document-Verification](https://github.com/deepesh1singh/Legal-Document-Verification) | [b08dd77](https://github.com/deepesh1singh/Legal-Document-Verification/commit/b08dd77fa6479c7bc7788c8b2d50ed761670b799) | Update README.md |
-| 2026-12-03 | [PromptGuard](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection) | [5a32733](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection/commit/5a32733068d6de6f6ccc6368c3a6a1a8cb6a51fd) | Update README.md |
-| 2026-12-03 | [Cross-Encoder Early Exit](https://github.com/deepesh1singh/cross-encoder-early-exit-reranking) | [3d74201](https://github.com/deepesh1singh/cross-encoder-early-exit-reranking/commit/3d742012f67821e87f5165c6547ba9e052e982cf) | Update README.md |
-| 2026-12-02 | [Legal-Document-Verification](https://github.com/deepesh1singh/Legal-Document-Verification) | [8a1c042](https://github.com/deepesh1singh/Legal-Document-Verification/commit/8a1c042ef4b4e903d1a5c2faccfa432d838d0866) | Update README.md |
-| 2026-11-25 | [PromptGuard](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection) | [39082a8](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection/commit/39082a808c9c4509ff608f71c881574b2cc46a43) | Add files via upload |
-| 2026-11-25 | [Scalable Big Data AI Platform](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform) | [e54987f](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform/commit/e54987fe5b1cd7515637fa0c02f13e34fdd3b53e) | Add files via upload |
-| 2026-11-25 | [Scalable Big Data AI Platform](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform) | [5f186fb](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform/commit/5f186fbf1d36e9548a81ddf9105e029db3d4564d) | Update README.md |
-| 2026-11-06 | [LLM Inference Engine](https://github.com/deepesh1singh/LLM-Inference-Engine) | [7af527a](https://github.com/deepesh1singh/LLM-Inference-Engine/commit/7af527a04a406f28fd13a1686034c397b14d3d0b) | Add files via upload |
-| 2026-11-03 | [Concurrent Key-Value Store](https://github.com/deepesh1singh/Concurrent-Key-Value-Store) | [ec2b35a](https://github.com/deepesh1singh/Concurrent-Key-Value-Store/commit/ec2b35ac33dccf01c21ccbaa325adbeb4539dada) | Update README.md |
-| 2026-09-05 | [Financial Data Processing](https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing) | [3023f2f](https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing/commit/3023f2f00706b496749dfa3e45d11ae2eff5f9dd) | Initial commit |
-| 2026-09-05 | [Limit Order Book](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine) | [b898cfc](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine/commit/b898cfc387c7daa066409ac936c5e45dd9b6443b) | Initial project commit |
+- **Dec 07, 2026** · [Legal Document Verification](https://github.com/deepesh1singh/Legal-Document-Verification) · [`b08dd77`](https://github.com/deepesh1singh/Legal-Document-Verification/commit/b08dd77fa6479c7bc7788c8b2d50ed761670b799) — Update README.md
+- **Dec 03, 2026** · [PromptGuard](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection) · [`5a32733`](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection/commit/5a32733068d6de6f6ccc6368c3a6a1a8cb6a51fd) — Update README.md
+- **Dec 03, 2026** · [Cross-Encoder Early Exit](https://github.com/deepesh1singh/cross-encoder-early-exit-reranking) · [`3d74201`](https://github.com/deepesh1singh/cross-encoder-early-exit-reranking/commit/3d742012f67821e87f5165c6547ba9e052e982cf) — Update README.md
+- **Dec 02, 2026** · [Legal Document Verification](https://github.com/deepesh1singh/Legal-Document-Verification) · [`8a1c042`](https://github.com/deepesh1singh/Legal-Document-Verification/commit/8a1c042ef4b4e903d1a5c2faccfa432d838d0866) — Update README.md
+- **Nov 25, 2026** · [PromptGuard](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection) · [`39082a8`](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection/commit/39082a808c9c4509ff608f71c881574b2cc46a43) — Add files via upload
+- **Nov 25, 2026** · [Scalable Big Data AI Platform](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform) · [`e54987f`](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform/commit/e54987fe5b1cd7515637fa0c02f13e34fdd3b53e) — Add files via upload
+- **Nov 25, 2026** · [Scalable Big Data AI Platform](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform) · [`5f186fb`](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform/commit/5f186fbf1d36e9548a81ddf9105e029db3d4564d) — Update README.md
+- **Nov 06, 2026** · [LLM Inference Engine](https://github.com/deepesh1singh/LLM-Inference-Engine) · [`7af527a`](https://github.com/deepesh1singh/LLM-Inference-Engine/commit/7af527a04a406f28fd13a1686034c397b14d3d0b) — Add files via upload
+- **Nov 03, 2026** · [Concurrent Key-Value Store](https://github.com/deepesh1singh/Concurrent-Key-Value-Store) · [`ec2b35a`](https://github.com/deepesh1singh/Concurrent-Key-Value-Store/commit/ec2b35ac33dccf01c21ccbaa325adbeb4539dada) — Update README.md
+- **Sep 05, 2026** · [Financial Data Processing](https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing) · [`3023f2f`](https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing/commit/3023f2f00706b496749dfa3e45d11ae2eff5f9dd) — Initial commit
+- **Sep 05, 2026** · [Limit Order Book](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine) · [`b898cfc`](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine/commit/b898cfc387c7daa066409ac936c5e45dd9b6443b) — Initial project commit
 <!-- RECENT_ACTIVITY_END -->
 
 ---
