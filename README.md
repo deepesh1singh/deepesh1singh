@@ -55,18 +55,86 @@ I build and evaluate systems across **LLM inference, agentic AI, large-scale dat
 - [Review AI: Resume & Interview Platform](https://github.com/deepesh1singh/AI-Powered-Resume-Analyzer-Interview-Prep-Platform) — React/Node.js/MongoDB application with Gemini-based resume analysis and interview preparation.
 - [Room-Aware Few-Shot WiFi CSI Adaptation](https://github.com/deepesh1singh/Room-Aware-Few-Shot-Adaptation-for-WiFi-CSI-Activity-Recognition) — cross-room adaptation pipeline with self-supervised representations and K-shot evaluation.
 
-## Technical skills
+## 🧰 Technical Skills
 
-| Area | Technologies & concepts |
-|---|---|
-| Languages | Python, C++, C, JavaScript, SQL, Bash |
-| ML / Deep Learning | PyTorch, TensorFlow, scikit-learn, Keras, NumPy, pandas, SciPy |
-| AI / NLP / LLM | Hugging Face Transformers, LangChain, LangGraph, Ollama, RAG, LLM evaluation, prompt-injection detection, cross-encoders |
-| Data Engineering | Apache Spark, PySpark, Databricks, Delta Lake, MLflow, Auto Loader, Unity Catalog, Kafka |
-| Backend / APIs | FastAPI, Node.js, Express, REST APIs, Pydantic, MongoDB, PostgreSQL |
-| Systems / Networking | Linux, POSIX, TCP/UDP sockets, pthreads, shared memory, epoll, concurrency, distributed systems |
-| Performance / Hardware | CUDA, NVIDIA GPU profiling, gem5, RISC-V, cache optimization, benchmarking |
-| Tools | Git, GitHub Actions, Docker, pytest, Hypothesis, Jupyter, WSL |
+I work across the stack — from model training and LLM applications to data platforms, backend services, and low-level systems. The logos below represent tools I've used in projects and experiments; they are grouped by engineering domain.
+
+### Programming Languages
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
+  <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black" alt="C" />
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL" />
+  <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="Bash" />
+</p>
+
+### AI, Machine Learning & LLM Engineering
+
+<p>
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
+  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow" />
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
+  <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas" />
+  <img src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face" />
+  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=chainlink&logoColor=white" alt="LangChain" />
+  <img src="https://img.shields.io/badge/ONNX-005CED?style=for-the-badge&logo=onnx&logoColor=white" alt="ONNX" />
+</p>
+
+**Core areas:** deep learning, NLP, speech ML, information retrieval, cross-encoders, RAG, agentic workflows, LLM evaluation, prompt-injection detection, anomaly detection, model benchmarking.
+
+### Data Engineering & MLOps
+
+<p>
+  <img src="https://img.shields.io/badge/Apache_Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" alt="Apache Spark" />
+  <img src="https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white" alt="Databricks" />
+  <img src="https://img.shields.io/badge/Delta_Lake-00ADD8?style=for-the-badge&logo=delta&logoColor=white" alt="Delta Lake" />
+  <img src="https://img.shields.io/badge/MLflow-0194E2?style=for-the-badge&logo=mlflow&logoColor=white" alt="MLflow" />
+  <img src="https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white" alt="Apache Kafka" />
+</p>
+
+**Core areas:** PySpark, streaming ingestion, medallion architecture, distributed transformations, data quality, feature pipelines, model tracking and evaluation.
+
+### Backend, Databases & APIs
+
+<p>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" />
+</p>
+
+**Core areas:** REST APIs, asynchronous services, microservices, schema design, persistence, caching, authentication, service integration and testing.
+
+### Systems, Networking & Performance
+
+<p>
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="CUDA" />
+  <img src="https://img.shields.io/badge/gem5-333333?style=for-the-badge&logo=cpu&logoColor=white" alt="gem5" />
+  <img src="https://img.shields.io/badge/RISC--V-283272?style=for-the-badge&logo=riscv&logoColor=white" alt="RISC-V" />
+</p>
+
+**Core areas:** multithreading, concurrency, TCP/UDP, socket programming, shared memory, epoll, synchronization, replication, WAL, snapshots, GPU profiling, cache optimization, latency/throughput analysis.
+
+### Developer Tools & Testing
+
+<p>
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest" />
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter" />
+  <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS" />
+</p>
+
+**Practices:** unit and integration testing, property-based testing, reproducible experiments, profiling, benchmarking, CI workflows and test-driven development.
 
 ## Recent commits across my repositories
 
@@ -83,7 +151,7 @@ I build and evaluate systems across **LLM inference, agentic AI, large-scale dat
 | 2026-11-06 | [LLM Inference Engine](https://github.com/deepesh1singh/LLM-Inference-Engine) | [7af527a](https://github.com/deepesh1singh/LLM-Inference-Engine/commit/7af527a04a406f28fd13a1686034c397b14d3d0b) | Add files via upload |
 | 2026-11-03 | [Concurrent Key-Value Store](https://github.com/deepesh1singh/Concurrent-Key-Value-Store) | [ec2b35a](https://github.com/deepesh1singh/Concurrent-Key-Value-Store/commit/ec2b35ac33dccf01c21ccbaa325adbeb4539dada) | Update README.md |
 | 2026-09-05 | [Financial Data Processing](https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing) | [3023f2f](https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing/commit/3023f2f00706b496749dfa3e45d11ae2eff5f9dd) | Initial commit |
-| 2026-09-05 | [Limit Order Book](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine) | [b898cfc](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine/commit/b898cfc387c7daa066409ac936c5e45dd9b6443b) | Initial project commit |_
+| 2026-09-05 | [Limit Order Book](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine) | [b898cfc](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine/commit/b898cfc387c7daa066409ac936c5e45dd9b6443b) | Initial project commit |
 <!-- RECENT_ACTIVITY_END -->
 
 ---
