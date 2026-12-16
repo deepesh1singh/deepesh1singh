@@ -34,147 +34,136 @@ Data structures, algorithm design, complexity analysis and competitive programmi
 
 ## Selected projects
 
-### AI, LLMs & Machine Learning
+A curated portfolio of systems and research projects. Each project has its own card with its engineering focus, measurable outcomes and direct repository link.
 
-<details open>
-<summary><strong>LLM Inference Engine</strong> · Transformer serving & GPU performance</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/LLM-Inference-Engine)
-
-Built a from-scratch GPT-2 inference stack with KV caching, paged KV memory, continuous batching and asynchronous FastAPI serving.
-
-**Measured results:** `2.22×` decode speedup · `118×` batched throughput · `8.7×` lower KV memory · `11.1×` serving throughput · 122 tests.
-</details>
-
-<details>
-<summary><strong>vLLM vs Transformers Performance Lab</strong> · Reproducible inference benchmarking</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/vLLM-vs-Transformers-Benchmark-Framework)
-
-Benchmarked Transformers and vLLM across static and continuous batching, heterogeneous prompts, streaming and concurrent workloads. Evaluated TTFT, inter-token latency, throughput, GPU memory, power, energy and stability.
-
-**Optimization highlight:** length bucketing reduced padding from `57.8%` to `5.3%`.
-</details>
-
-<details>
-<summary><strong>PromptGuard</strong> · Hybrid prompt-injection detection</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection)
-
-Combined explainable rules, word/character TF-IDF classifiers and a stacked hybrid detector, exposed through FastAPI for RAG and agent guardrails.
-
-**Evaluation:** `0.929 F1` · `0.978 ROC-AUC` · zero false positives on the documented test split.
-</details>
-
-<details>
-<summary><strong>Legal Document Verification</strong> · Neuro-symbolic AI & LLM evaluation</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/Legal-Document-Verification)
-
-Developed a three-stage pipeline that converts US tax statutes into variables, predicates, rules and supporting spans; also built gold Prolog extraction and LLM-as-a-judge evaluation.
-
-**Scale:** 29 statute units · 193 variables · 153 predicates · 108 generated rules · 190 gold rules · 1,091 judged pairs.
-</details>
-
-<details>
-<summary><strong>Scalable Big Data Analytics & AI Platform</strong> · 700K-review lakehouse</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform)
-
-Built an end-to-end Databricks workflow using Auto Loader, PySpark, Delta Lake medallion layers, MLflow, model serving and a tool-calling LLM agent.
-
-**Scale & evaluation:** 700,000 Yelp reviews · sentiment ROC-AUC `0.935` · optimized distributed joins and workload execution.
-</details>
-
-<details>
-<summary><strong>Agentic AI Financial Data Pipeline</strong> · Data-quality agents & orchestration</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/Agentic-AI-Powered-Financial-Data-Pipeline)
-
-Implemented LangChain/LangGraph agents for data-quality triage, schema evolution and PySpark/Delta Lake pipeline orchestration.
-
-**Engineering:** TDD-first transformations · pytest + Hypothesis · 40+ tests · audit trails · idempotent patterns.
-</details>
-
-<details>
-<summary><strong>Cross-Encoder Early-Exit Re-ranking</strong> · Efficient information retrieval</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/cross-encoder-early-exit-reranking)
-
-Explored similarity-based early-exit strategies for transformer cross-encoder ranking, including BM25 candidate generation, in-domain/out-of-domain evaluation and inference-cost analysis.
-</details>
-
-<details>
-<summary><strong>Speech Emotion Recognition</strong> · Cross-cultural speech ML</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/Speech-Emotion-Recognition-using-CNN-on-Cross-Cultural-Audio-Data)
-
-Built a CNN classifier using European and Indian audio datasets, actor-aware splits, mel-spectrogram features and test-time augmentation.
-
-**Documented result:** `86.52%` test accuracy across 9 emotion classes.
-</details>
-
-### Systems, Backend & Performance Engineering
-
-<details>
-<summary><strong>Concurrent Key-Value Store</strong> · C++20, networking & persistence</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/Concurrent-Key-Value-Store)
-
-Engineered an in-memory store with a TCP protocol, thread pool, write-ahead log, snapshots, TTL expiry, epoll I/O and leader–replica replication.
-
-**Focus:** concurrency · durability · recovery · networking · memory management.
-</details>
-
-<details>
-<summary><strong>Limit Order Book Matching Engine</strong> · Low-latency financial systems</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine)
-
-Implemented a C++20 price-time-priority matching engine with advanced order types, concurrent ingestion, replay, statistics and benchmarking.
-
-**Focus:** correctness-first design · property-based fuzzing · sanitizers · latency percentiles · throughput.
-</details>
-
-<details>
-<summary><strong>High-Performance Financial Data Processing</strong> · Python, Polars & C++</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing)
-
-Compared Python, NumPy, Polars and C++ on trade/quote as-of joins and financial analytics, with correctness validation.
-
-**At 2M trades:** C++ was `15.5×` faster and used `3.7×` less memory than pure Python.
-</details>
-
-<details>
-<summary><strong>KTP KSocket</strong> · Reliable transport over UDP</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/Custom-Network-Transport-Protocol-with-Sliding-Window-over-UDP)
-
-Built a socket-like reliable transport protocol using sliding windows, ACKs, retransmissions, sequence numbers and shared-memory coordination.
-
-**Focus:** POSIX IPC · multithreading · protocol design · fault handling.
-</details>
-
-<details>
-<summary><strong>Approximate Nearest-Neighbour Search</strong> · FAISS, LSH & HNSW</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/Approximate-Nearest-Neighbor-Search-Implementation-with-LSH-and-HNSW)
-
-Implemented LSH and HNSW retrieval over ResNet-18 image embeddings and compared them with exact L2 search.
-
-**Focus:** Recall@k · query latency · index-build trade-offs.
-</details>
-
-<details>
-<summary><strong>Cache-Aware Optimization with gem5/RISC-V</strong> · Architecture & profiling</summary>
-
-[Repository ↗](https://github.com/deepesh1singh/Cache-Aware-Performance-Optimization-using-gem5-and-RISC-V)
-
-Automated cache-configuration sweeps and workload analysis using gem5 and RISC-V benchmarks.
-
-**Focus:** cache size · associativity · hit rates · execution time · Pareto trade-offs.
-</details>
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3>01 · LLM Inference Engine</h3>
+<p><strong>LLM SYSTEMS · GPU OPTIMIZATION</strong></p>
+<p>Built a GPT-2 inference stack with KV caching, paged KV memory, continuous batching and asynchronous FastAPI serving.</p>
+<p><strong>Highlights</strong><br><code>2.22×</code> decode speedup<br><code>118×</code> batched throughput<br><code>8.7×</code> lower KV memory</p>
+<p><sub>PyTorch · CUDA · FastAPI · asyncio</sub></p>
+<p><a href="https://github.com/deepesh1singh/LLM-Inference-Engine"><strong>Explore repository →</strong></a></p>
+</td>
+<td width="50%" valign="top">
+<h3>02 · vLLM vs Transformers</h3>
+<p><strong>INFERENCE BENCHMARKING</strong></p>
+<p>A reproducible benchmark suite comparing serving strategies, throughput, latency, GPU memory and workload stability.</p>
+<p><strong>Highlights</strong><br>Padding reduced from <code>57.8%</code> to <code>5.3%</code><br>Batching and serving analysis</p>
+<p><sub>Python · Transformers · vLLM · A100</sub></p>
+<p><a href="https://github.com/deepesh1singh/vLLM-vs-Transformers-Benchmark-Framework"><strong>Explore repository →</strong></a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>03 · PromptGuard</h3>
+<p><strong>AI SECURITY · PROMPT INJECTION</strong></p>
+<p>Hybrid prompt-injection detector combining explainable rules, TF-IDF classifiers and a stacked model, served through FastAPI.</p>
+<p><strong>Highlights</strong><br><code>0.929 F1</code><br><code>0.978 ROC-AUC</code><br>Zero false positives on documented test split</p>
+<p><sub>Python · scikit-learn · FastAPI · NLP</sub></p>
+<p><a href="https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection"><strong>Explore repository →</strong></a></p>
+</td>
+<td width="50%" valign="top">
+<h3>04 · Legal Document Verification</h3>
+<p><strong>NEURO-SYMBOLIC AI · LLM EVALUATION</strong></p>
+<p>Converts US tax statutes into structured variables, predicates and rules, with gold Prolog extraction and LLM-as-a-judge evaluation.</p>
+<p><strong>Highlights</strong><br><code>193</code> variables · <code>153</code> predicates<br><code>108</code> rules · <code>1,091</code> judged pairs</p>
+<p><sub>Python · Prolog · LLM evaluation</sub></p>
+<p><a href="https://github.com/deepesh1singh/Legal-Document-Verification"><strong>Explore repository →</strong></a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>05 · Scalable Big Data AI Platform</h3>
+<p><strong>DATA ENGINEERING · LAKEHOUSE</strong></p>
+<p>End-to-end Databricks platform processing Yelp reviews with Auto Loader, PySpark, Delta Lake, MLflow and an LLM agent.</p>
+<p><strong>Highlights</strong><br><code>700K</code> reviews<br><code>0.935</code> sentiment ROC-AUC<br><code>4.2×</code> join/workload speedup</p>
+<p><sub>PySpark · Spark · Delta Lake · Databricks</sub></p>
+<p><a href="https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform"><strong>Explore repository →</strong></a></p>
+</td>
+<td width="50%" valign="top">
+<h3>06 · Agentic Financial Data Pipeline</h3>
+<p><strong>AGENTIC AI · DATA QUALITY</strong></p>
+<p>LangChain/LangGraph agents for data-quality triage, schema evolution and pipeline orchestration.</p>
+<p><strong>Highlights</strong><br><code>40+</code> tests<br>Audit trails · idempotent transformations</p>
+<p><sub>LangGraph · PySpark · Delta Lake · pytest</sub></p>
+<p><a href="https://github.com/deepesh1singh/Agentic-AI-Powered-Financial-Data-Pipeline"><strong>Explore repository →</strong></a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>07 · Cross-Encoder Early-Exit Re-ranking</h3>
+<p><strong>INFORMATION RETRIEVAL · EFFICIENCY</strong></p>
+<p>Investigates similarity-based early-exit strategies for transformer cross-encoder ranking and inference-cost reduction.</p>
+<p><strong>Highlights</strong><br>BM25 candidate generation<br>In-domain and out-of-domain evaluation</p>
+<p><sub>Python · Transformers · PyTorch · IR</sub></p>
+<p><a href="https://github.com/deepesh1singh/cross-encoder-early-exit-reranking"><strong>Explore repository →</strong></a></p>
+</td>
+<td width="50%" valign="top">
+<h3>08 · Speech Emotion Recognition</h3>
+<p><strong>SPEECH AI · DEEP LEARNING</strong></p>
+<p>CNN-based emotion recognition using cross-cultural audio, mel-spectrogram features, actor-aware splits and test-time augmentation.</p>
+<p><strong>Highlights</strong><br><code>86.52%</code> test accuracy<br>9 emotion classes</p>
+<p><sub>Python · PyTorch · CNN · Audio ML</sub></p>
+<p><a href="https://github.com/deepesh1singh/Speech-Emotion-Recognition-using-CNN-on-Cross-Cultural-Audio-Data"><strong>Explore repository →</strong></a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>09 · Concurrent Key-Value Store</h3>
+<p><strong>SYSTEMS ENGINEERING · C++20</strong></p>
+<p>In-memory store with TCP protocol, thread pool, write-ahead log, snapshots, TTL expiry, epoll and leader–replica replication.</p>
+<p><strong>Highlights</strong><br>Concurrency · durability · recovery<br>Networked storage design</p>
+<p><sub>C++20 · TCP · epoll · multithreading</sub></p>
+<p><a href="https://github.com/deepesh1singh/Concurrent-Key-Value-Store"><strong>Explore repository →</strong></a></p>
+</td>
+<td width="50%" valign="top">
+<h3>10 · Limit Order Book Matching Engine</h3>
+<p><strong>QUANT SYSTEMS · LOW LATENCY</strong></p>
+<p>Price-time-priority matching engine with advanced order types, concurrent ingestion, replay, statistics and benchmarks.</p>
+<p><strong>Highlights</strong><br>Correctness-first design<br>Property-based fuzzing · sanitizers</p>
+<p><sub>C++20 · concurrency · benchmarking</sub></p>
+<p><a href="https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine"><strong>Explore repository →</strong></a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>11 · High-Performance Financial Data</h3>
+<p><strong>PERFORMANCE ENGINEERING</strong></p>
+<p>Compares Python, NumPy, Polars and C++ on trade/quote joins and financial analytics with correctness validation.</p>
+<p><strong>Highlights</strong><br>At 2M trades: C++ <code>15.5×</code> faster<br><code>3.7×</code> less memory vs pure Python</p>
+<p><sub>Python · Polars · NumPy · C++</sub></p>
+<p><a href="https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing"><strong>Explore repository →</strong></a></p>
+</td>
+<td width="50%" valign="top">
+<h3>12 · KTP KSocket</h3>
+<p><strong>NETWORKING · RELIABLE TRANSPORT</strong></p>
+<p>Reliable socket-like transport over UDP using sliding windows, ACKs, retransmissions and shared-memory coordination.</p>
+<p><strong>Highlights</strong><br>Protocol design · fault handling<br>POSIX IPC · multithreading</p>
+<p><sub>C · UDP · sockets · shared memory</sub></p>
+<p><a href="https://github.com/deepesh1singh/Custom-Network-Transport-Protocol-with-Sliding-Window-over-UDP"><strong>Explore repository →</strong></a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>13 · Approximate Nearest-Neighbour Search</h3>
+<p><strong>VECTOR SEARCH · RETRIEVAL</strong></p>
+<p>Implemented LSH and HNSW over ResNet-18 embeddings and compared retrieval against exact L2 search.</p>
+<p><strong>Highlights</strong><br>Recall@k · query latency<br>Index build/query trade-offs</p>
+<p><sub>Python · FAISS · LSH · HNSW</sub></p>
+<p><a href="https://github.com/deepesh1singh/Approximate-Nearest-Neighbor-Search-Implementation-with-LSH-and-HNSW"><strong>Explore repository →</strong></a></p>
+</td>
+<td width="50%" valign="top">
+<h3>14 · Cache-Aware gem5 / RISC-V</h3>
+<p><strong>COMPUTER ARCHITECTURE</strong></p>
+<p>Automated cache-configuration sweeps and workload analysis using gem5 and RISC-V benchmarks.</p>
+<p><strong>Highlights</strong><br>Cache size · associativity<br>Hit rates · execution-time trade-offs</p>
+<p><sub>gem5 · RISC-V · C/C++</sub></p>
+<p><a href="https://github.com/deepesh1singh/Cache-Aware-Performance-Optimization-using-gem5-and-RISC-V"><strong>Explore repository →</strong></a></p>
+</td>
+</tr>
+</table>
 
 ## More projects
 
