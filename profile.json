@@ -1,0 +1,70 @@
+{
+  "username": "deepesh1singh",
+  "name": "Deepesh Singh",
+  "headline": "Final-year Computer Science student at IIT Kharagpur",
+  "bio": "Software engineering intern \u00b7 AI research \u00b7 Backend, data systems and LLM inference",
+  "location": "IIT Kharagpur, India",
+  "codeforces": {
+    "handle": "deepesh1singh",
+    "rating": 1674,
+    "rank": "Expert"
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/deepesh-singh-05846b240/",
+    "codeforces": "https://codeforces.com/profile/deepesh1singh",
+    "email": "mailto:deepesh002singh@gmail.com"
+  },
+  "projects": [
+    {
+      "name": "vLLM vs Transformers Benchmark Framework",
+      "repo": "vLLM-vs-Transformers-Benchmark-Framework",
+      "description": "Benchmarked LLM inference optimizations: 2.22\u00d7 decode throughput, 118\u00d7 batched throughput, and 8.7\u00d7 lower GPU memory.",
+      "tags": [
+        "PyTorch",
+        "CUDA",
+        "FastAPI"
+      ]
+    },
+    {
+      "name": "Legal Document Verification",
+      "repo": "Legal-Document-Verification",
+      "description": "Built a neuro-symbolic pipeline for statute-to-rule conversion and evaluated generated legal rules with an LLM-as-a-judge.",
+      "tags": [
+        "Neuro-symbolic AI",
+        "Prolog",
+        "LLM evaluation"
+      ]
+    },
+    {
+      "name": "Scalable Big Data Analytics & AI Platform",
+      "repo": "Scalable-Big-Data-Analytics-AI-Platform",
+      "description": "Processed 700,000 Yelp reviews with PySpark and Delta Lake; achieved a 4.2\u00d7 workload speedup.",
+      "tags": [
+        "PySpark",
+        "Delta Lake",
+        "LangChain"
+      ]
+    },
+    {
+      "name": "ML Cryptanalysis",
+      "repo": "ML-Cryptanalysis",
+      "description": "Explored machine-learning differential distinguishers for lightweight cryptographic permutations.",
+      "tags": [
+        "Deep Learning",
+        "Cryptanalysis"
+      ]
+    }
+  ],
+  "skills": [
+    "Python",
+    "C++",
+    "PyTorch",
+    "Machine Learning",
+    "LLMs",
+    "PySpark",
+    "Delta Lake",
+    "FastAPI",
+    "SQL",
+    "Linux"
+  ]
+}
