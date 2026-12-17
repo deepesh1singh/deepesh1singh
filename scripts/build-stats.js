@@ -25,7 +25,7 @@ async function collect() {
   const { user } = await query(`query($login:String!){ user(login:$login){
     createdAt followers{totalCount} pullRequests{totalCount} issues{totalCount}
     repositories(first:100, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC){
-      totalCount nodes{ name description isArchived primaryLanguage{name} stargazerCount languages(first:10, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{name} } } } } } }`,
+      totalCount nodes{ stargazerCount languages(first:10, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{name} } } } } } }`,
     { login: LOGIN });
   const days = new Map();
   const now = new Date();
@@ -38,8 +38,6 @@ async function collect() {
     for (const w of d.user.contributionsCollection.contributionCalendar.weeks)
       for (const c of w.contributionDays) days.set(c.date, c.contributionCount);
   }
-  fs.writeFileSync(path.join(OUT, "repos.json"), JSON.stringify(user.repositories.nodes.map(r =>
-    ({ name: r.name, description: r.description, language: r.primaryLanguage?.name, archived: r.isArchived })), null, 1));
   return { user, days: [...days].sort(([a], [b]) => a.localeCompare(b)) };
 }
 

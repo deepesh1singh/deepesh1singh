@@ -14,7 +14,7 @@ async function api(url) {
 }
 async function main() {
   const repos = await api(`https://api.github.com/users/${username}/repos?per_page=100&type=owner&sort=updated`);
-  const owned = repos.filter(r => !r.fork && !r.archived);
+  const owned = repos.filter(r => !r.fork && !r.archived && !/portfolio/i.test(r.name));
   const all = [];
   let cursor = 0;
   async function worker() {

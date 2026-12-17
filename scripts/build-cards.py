@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Builds the static SVG cards in assets/. Edit the text below, then run:
    python3 scripts/build-cards.py
-Each card has a desktop and a mobile layout."""
+Section cards have a desktop and a mobile layout; project boxes are one
+fixed size and wrap by themselves. Logos come from Devicon (MIT) and
+Simple Icons (CC0)."""
+import json
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -96,50 +99,29 @@ def svg(name, w, h, body, label, style=""):
         f'{"<style>"+style+"</style>" if style else ""}{defs}{body}</svg>\n', encoding="utf-8")
 
 
+LOGOS = json.loads((Path(__file__).parent / "logos.json").read_text())
+PROJECTS = json.loads((Path(__file__).parent / "projects.json").read_text())
+
+
 def hero(mobile):
-    W, H = (MOB, 430) if mobile else (DESK, 340)
+    W, H = (MOB, 230) if mobile else (DESK, 250)
     b = panel(4, 4, W - 14, H - 16, BLUE, 22)
-    # perspective floor
-    base = H - 14
+    base, cx = H - 14, W / 2 - 3
     for i in range(-6, 7):
-        b += f'<path d="M{W/2+i*22} {base-70}L{W/2+i*(W/11)} {base-4}" stroke="{BLUE}" stroke-opacity=".13"/>'
-    for dy in (70, 54, 34, 6):
+        b += f'<path d="M{W/2+i*22} {base-60}L{W/2+i*(W/11)} {base-4}" stroke="{BLUE}" stroke-opacity=".13"/>'
+    for dy in (60, 44, 26, 6):
         b += f'<path d="M14 {base-dy}H{W-22}" stroke="{PURPLE}" stroke-opacity=".14"/>'
-    typed = ["LLM inference and agentic AI", "Scalable backend and data systems", "Machine learning research"]
     if mobile:
-        cx = W / 2 - 3
-        b += cube(cx - 62, 66, 18, CYAN) + cube(cx, 54, 24, BLUE) + cube(cx + 62, 66, 18, PURPLE)
-        b += text(cx, 132, "Deepesh Singh", 40, WHITE, True, "middle")
-        b += text(cx, 164, "Computer Science Engineer", 17, SILVER, True, "middle")
-        b += text(cx, 188, "AI/ML Engineer | Software Developer", 16, SILVER, False, "middle")
-        b += text(cx, 218, "IIT Kharagpur", 16, CYAN, True, "middle")
-        ty, tsize = 256, 17
-        for i, l in enumerate(["I build and benchmark systems, from",
-                               "transformer inference to lakehouse",
-                               "pipelines and concurrent services."]):
-            b += text(cx, 298 + i * 23, l, 15, MUTED, False, "middle")
+        b += cube(cx - 62, 62, 18, CYAN) + cube(cx, 50, 24, BLUE) + cube(cx + 62, 62, 18, PURPLE)
+        b += text(cx, 128, "Deepesh Singh", 40, WHITE, True, "middle")
+        b += text(cx, 164, "Computer Science and Engineering Student", 15.5, SILVER, True, "middle")
+        b += text(cx, 190, "IIT Kharagpur", 16, CYAN, True, "middle")
     else:
-        cx = 46
-        b += text(cx, 92, "Deepesh Singh", 54, WHITE, True)
-        b += text(cx, 130, "Computer Science Engineer | AI/ML Engineer | Software Developer", 17, SILVER, True)
-        b += text(cx, 160, "IIT Kharagpur", 17, CYAN, True)
-        ty, tsize = 205, 21
-        b += text(cx, 252, "I build and benchmark systems, from transformer inference", 15)
-        b += text(cx, 275, "to lakehouse pipelines and concurrent services.", 15)
-        b += cube(742, 108, 54, BLUE) + cube(688, 201, 40, CYAN) + cube(795, 205, 40, PURPLE)
-    # typing effect: one line at a time, revealed by a widening clip
-    for i, t in enumerate(typed):
-        tw = width(t, tsize, True)
-        x = (W / 2 - 3 - tw / 2) if mobile else 46
-        b += (f'<g class="t t{i}"><clipPath id="c{i}"><rect x="{x}" y="{ty-tsize-4}" width="{tw+12}" height="{tsize+14}">'
-              f'<animate attributeName="width" dur="12s" repeatCount="indefinite" '
-              f'values="0;0;{tw+12};{tw+12}" keyTimes="0;{i/3:.4f};{i/3+.12:.4f};1"/></rect></clipPath>'
-              f'<g clip-path="url(#c{i})">{text(x, ty, t, tsize, "url(#accent)", True)}</g></g>')
-    css = (".t{opacity:0;animation:s 12s steps(1) infinite}.t1{animation-delay:4s}.t2{animation-delay:8s}"
-           ".t0{animation-delay:0s}@keyframes s{0%{opacity:1}33.33%{opacity:0}100%{opacity:0}}"
-           "@media (prefers-reduced-motion:reduce){.t{animation:none}.t0{opacity:1}}")
+        b += cube(92, 118, 34, CYAN) + cube(W - 98, 118, 34, PURPLE)
+        b += text(cx, 108, "Deepesh Singh", 56, WHITE, True, "middle")
+        b += text(cx, 156, "Computer Science and Engineering Student | IIT Kharagpur", 19, SILVER, True, "middle")
     svg(f"hero{'-m' if mobile else ''}.svg", W, H, b,
-        "Deepesh Singh, Computer Science Engineer, AI/ML Engineer and Software Developer, IIT Kharagpur", css)
+        "Deepesh Singh. Computer Science and Engineering Student | IIT Kharagpur")
 
 
 def heading(slug, title, mobile):
@@ -182,106 +164,88 @@ def cards(name, items, mobile, cols=2, label=""):
         label or ". ".join(f"{t}: {d}".replace("\n", " ") for _, t, d, _c in items))
 
 
-def project(slug, ic, title, kind, desc, metrics, stack, color, mobile):
+def mark(name, x, y, color):
+    """A skill's logo on a light tile; skills without a logo get a small block."""
+    if name:
+        data = LOGOS[name]
+        return (f'<rect x="{x}" y="{y}" width="34" height="34" rx="8" fill="#f1f5f9"/>'
+                f'<image x="{x+5}" y="{y+5}" width="24" height="24" href="data:image/svg+xml;base64,{data}"/>')
+    return (f'<rect x="{x}" y="{y}" width="34" height="34" rx="8" fill="#0b1120" stroke="{color}" stroke-opacity=".6"/>'
+            + cube(x + 17, y + 17, 10, color))
+
+
+def skills(mobile):
     W = MOB if mobile else DESK
-    inner = W - 14
-    title_lines = wrap(title, 21 if mobile else 25, inner - 110, True)
-    b, y = "", 40
-    for line in title_lines:
-        b += text(90, y, line, 21 if mobile else 25, WHITE, True); y += 29
-    b += text(90, y - 4, kind, 13, color, True)
-    y = max(y + 30, 108)
-    s, y = para(26, y, desc, 15, inner - 46, SILVER)
-    b += s
-    y += 6
-    per = 2 if mobile else len(metrics)
-    gap = 12
-    mw = (inner - 40 - gap * (per - 1)) / per
-    for i, (num, cap) in enumerate(metrics):
-        x = 24 + (i % per) * (mw + gap)
-        my = y + (i // per) * 96
-        span = mw
-        if mobile and i == len(metrics) - 1 and len(metrics) % 2:
-            span = inner - 40
-        b += panel(x, my, span, 78, color, 10)
-        fs = 27
-        while width(num, fs, True) > span - 16: fs -= 1
-        b += text(x + span / 2, my + 37, num, fs, WHITE, True, "middle")
-        for j, line in enumerate(wrap(cap, 12, span - 12)[:2]):
-            b += text(x + span / 2, my + 56 + j * 14, line, 12, MUTED, False, "middle")
-    y += ((len(metrics) + per - 1) // per) * 96 + 14
-    s, y = para(26, y, stack, 13.5, inner - 46, color, bold=True)
-    b += s + text(inner - 16, y + 8, "View repository →", 14, WHITE, True, "end")
-    H = y + 34
-    face = panel(4, 4, inner, H - 16, color, 18) + icon(ic, 30, 24, color)
-    svg(f"p-{slug}{'-m' if mobile else ''}.svg", W, H, face + b,
-        f"{title}. {desc} " + "; ".join(f"{n} {c}" for n, c in metrics))
+    per = 2 if mobile else 4
+    gap = 10
+    tw = (W - 14 - 36 - gap * (per - 1)) / per
+    b, y = "", 4
+    for title, color, items in SKILLS:
+        h = 52 + ((len(items) + per - 1) // per) * 56 + 6
+        b += panel(4, y, W - 14, h, color) + text(22, y + 33, title, 18, WHITE, True)
+        for i, (label, logo) in enumerate(items):
+            x = 22 + (i % per) * (tw + gap)
+            ty = y + 50 + (i // per) * 56
+            b += (f'<rect x="{x}" y="{ty}" width="{tw}" height="46" rx="10" fill="#0d1526" '
+                  f'stroke="{color}" stroke-opacity=".35"/>') + mark(logo, x + 7, ty + 6, color)
+            size = 14
+            while width(label, size) > tw - 54: size -= .5
+            b += text(x + 49, ty + 28, label, size, SILVER)
+        y += h + 18
+    svg(f"skills{'-m' if mobile else ''}.svg", W, y, b,
+        "Technical skills. " + ". ".join(f"{t}: {', '.join(n for n, _ in it)}" for t, _, it in SKILLS))
 
 
-SKILLS = [
-    ("code", "Programming Languages", "Python, C++, C, Java, SQL, JavaScript, Bash", BLUE),
-    ("net", "AI and Machine Learning", "PyTorch, TensorFlow, scikit-learn, Hugging Face, NLP, Deep Learning", PURPLE),
-    ("spark", "Generative AI", "LLMs, RAG, LangChain, LangGraph, Agentic AI, LLM Evaluation", CYAN),
-    ("server", "Backend Development", "FastAPI, REST APIs, AsyncIO, Node.js, Express, PostgreSQL, MongoDB, Redis", BLUE),
-    ("data", "Big Data and Infrastructure", "PySpark, Apache Spark, Delta Lake, Databricks, MLflow, Docker, AWS, Git", CYAN),
-    ("term", "Systems and Performance", "Linux, multithreading, TCP/UDP, epoll, CUDA profiling, gem5, RISC-V", PURPLE),
-]
+def project_box(repo, title, tag, color):
+    """Small linked box, 270px wide, so three fit on desktop and one on a phone."""
+    W, H = 270, 104
+    lines = wrap(title, 15, 226, True)
+    assert len(lines) <= 2, title
+    assert width(tag, 11.5) <= 236, tag
+    b = panel(4, 4, 254, 88, color, 12)
+    for i, line in enumerate(lines):
+        b += text(18, 31 + i * 19, line, 15, WHITE, True)
+    b += text(18, 78, tag, 11.5, color) + text(244, 26, "\u2197", 14, SILVER, True, "end")
+    svg(f"r/{repo.strip('-')}.svg", W, H, b, f"{title}. {tag}")
+
+
+HEADINGS = {"about": "About Me", "skills": "Technical Skills", "projects": "Projects",
+            "stats": "GitHub Dashboard", "cp": "Competitive Programming"}
+CONTACT = [("github", "code", "GitHub", SILVER), ("linkedin", "link", "LinkedIn", BLUE),
+           ("email", "mail", "Email", PURPLE), ("codeforces", "term", "Codeforces", CYAN)]
 ABOUT = [
     ("cap", "Education", "IIT Kharagpur\nB.Tech and M.Tech dual degree in Computer Science and Engineering, final year", BLUE),
     ("spark", "Professional Interests", "AI, Machine Learning, Deep Learning, LLMs, Backend Engineering", PURPLE),
-    ("scale", "Research Interests", "Neuro-symbolic AI, Cryptanalysis, LLM Evaluation", CYAN),
-    ("server", "Engineering Interests", "Distributed Systems, Data Engineering, Scalable Infrastructure", BLUE),
-    ("code", "Competitive Programming", "Codeforces Expert, rating 1674", PURPLE),
 ]
-RESEARCH = [
-    ("scale", "M.Tech Project: Legal Reasoning",
-     "IIT Kharagpur, Autumn 2026-27\nSupervisor: Prof. Sourangshu Bhattacharya\nNeuro-symbolic rule generation from US tax statutes, with an LLM-as-a-judge study.", PURPLE),
-    ("net", "B.Tech Project II: ML Cryptanalysis",
-     "IIT Kharagpur\nApplication of machine learning in cryptanalysis: CNN-LSTM differential distinguishers for reduced-round lightweight ciphers.", CYAN),
-    ("engine", "Systems Engineering Projects",
-     "LLM serving, a concurrent key-value store, a limit order book engine and a reliable transport layer over UDP.", BLUE),
-    ("code", "Problem Solving",
-     "Codeforces Expert, rating 1674\nData structures, algorithm design and complexity analysis.", PURPLE),
+SKILLS = [
+    ("Programming Languages", BLUE, [("Python", "python"), ("C++", "cpp"), ("C", "c"), ("Java", "java"),
+        ("SQL", None), ("JavaScript", "javascript"), ("Bash", "bash")]),
+    ("AI and Machine Learning", PURPLE, [("PyTorch", "pytorch"), ("TensorFlow", "tensorflow"), ("scikit-learn", "sklearn"),
+        ("Hugging Face", "huggingface"), ("NLP", None), ("Deep Learning", None)]),
+    ("Generative AI", CYAN, [("LLMs", None), ("RAG", None), ("LangChain", "langchain"), ("LangGraph", "langgraph"),
+        ("Agentic AI", None), ("LLM Evaluation", None)]),
+    ("Backend Development", BLUE, [("FastAPI", "fastapi"), ("REST APIs", None), ("AsyncIO", "python"), ("Node.js", "nodejs"),
+        ("Express", "express"), ("PostgreSQL", "postgresql"), ("MongoDB", "mongodb"), ("Redis", "redis")]),
+    ("Big Data and Infrastructure", CYAN, [("PySpark", "spark"), ("Apache Spark", "spark"), ("Delta Lake", None),
+        ("Databricks", "databricks"), ("MLflow", "mlflow"), ("Docker", "docker"), ("AWS", "aws"), ("Git", "git")]),
+    ("Systems and Performance", PURPLE, [("Linux", "linux"), ("CUDA", "nvidia"), ("RISC-V", "riscv"), ("gem5", None),
+        ("Multithreading", None), ("TCP/UDP", None), ("epoll", None)]),
 ]
-PROJECTS = [
-    ("llm", "engine", "LLM Inference Engine", "MODEL SERVING  |  GPU OPTIMIZATION",
-     "GPT-2 implemented from scratch in PyTorch, with KV caching, paged memory, continuous batching and FastAPI and asyncio serving.",
-     [("2.22×", "decode speedup at 1,000 tokens"), ("118×", "batched throughput"), ("8.7×", "less KV cache memory"), ("11.1×", "system throughput")],
-     "PyTorch  ·  CUDA  ·  FastAPI  ·  asyncio", CYAN),
-    ("vllm", "bench", "vLLM vs Transformers Benchmark", "LLM PERFORMANCE RESEARCH",
-     "A reproducible framework measuring latency, throughput, memory, power and energy across static and continuous batching.",
-     [("2.73×", "vLLM output throughput, mixed prompts"), ("5.3%", "padding, down from 57.8%"), ("1.3%", "streaming instrumentation overhead")],
-     "PyTorch  ·  Transformers  ·  vLLM  ·  NVIDIA GPU", BLUE),
-    ("legal", "scale", "Legal Document Verification", "NEURO-SYMBOLIC AI  |  LEGAL NLP",
-     "A three-stage pipeline that turns tax statutes into variables, predicates and rules, judged against 190 gold rules taken from Prolog.",
-     [("193", "variables"), ("153", "predicates"), ("108", "generated rules"), ("1,091", "judged rule pairs")],
-     "Python  ·  Prolog  ·  Qwen3-8B  ·  LLM-as-a-judge", PURPLE),
-    ("bigdata", "data", "Scalable Big Data Analytics and AI Platform", "DISTRIBUTED DATA  |  LAKEHOUSE",
-     "A Databricks pipeline over Yelp reviews with a medallion architecture, sentiment models and a LangChain tool-calling agent.",
-     [("700K", "Yelp reviews"), ("4.2×", "workload speedup"), ("0.935", "sentiment ROC-AUC")],
-     "PySpark  ·  Delta Lake  ·  Databricks  ·  MLflow  ·  LangChain", CYAN),
-]
-HEADINGS = {"about": "About Me", "skills": "Technical Skills", "projects": "Featured Projects",
-            "stats": "GitHub Dashboard", "cp": "Competitive Programming",
-            "research": "Experience and Research", "contact": "Contact"}
-CONTACT = [("github", "code", "GitHub", SILVER), ("linkedin", "link", "LinkedIn", BLUE),
-           ("email", "mail", "Email", PURPLE), ("codeforces", "term", "Codeforces", CYAN),
-           ("portfolio", "spark", "Portfolio", BLUE)]
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    (OUT / "r").mkdir(exist_ok=True)
     for m in (False, True):
         hero(m)
         for slug, title in HEADINGS.items():
             heading(slug, title, m)
         cards("about", ABOUT, m, label="About Deepesh: " + "; ".join(f"{t}: {d}" for _, t, d, _c in ABOUT))
-        cards("skills", SKILLS, m)
-        cards("research", RESEARCH, m)
+        skills(m)
         cards("cp", [("code", "Codeforces Expert  |  1674",
-                      "Handle: deepesh1singh\nAlgorithmic problem solving with strong fundamentals in data structures and algorithms. Select this card to open the profile.", CYAN)], m)
-        for p in PROJECTS:
-            project(*p, m)
+                      "Handle: Deepesh_singh\nSelect this card to open the profile.", CYAN)], m)
     for slug, ic, label, c in CONTACT:
         b = panel(3, 3, 136, 78, c, 14) + icon(ic, 51, 11, c) + text(71, 70, label, 15, WHITE, True, "middle")
         svg(f"c-{slug}.svg", 150, 92, b, label)
-    print(len(list(OUT.glob("*.svg"))), "svg files")
+    for _field, color, repos in PROJECTS:
+        for repo, title, tag in repos:
+            project_box(repo, title, tag, globals()[color])
