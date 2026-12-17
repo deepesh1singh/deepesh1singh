@@ -1,0 +1,326 @@
+[
+ {
+  "name": "multimedia-database-system",
+  "description": null,
+  "language": "HTML",
+  "archived": false
+ },
+ {
+  "name": "Bias-Variance-Model-",
+  "description": null,
+  "language": "Jupyter Notebook",
+  "archived": false
+ },
+ {
+  "name": "ML-Cryptanalysis",
+  "description": "Machine Learning in Cryptanalysis - ML-based attacks on classical ciphers",
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "Event-Management-System",
+  "description": "The Event Management System is a platform to plan, organize, and manage events efficiently. It allows event creation, user registration, ticket booking, and notifications. The system simplifies coordination between organizers and attendees with a user-friendly interface.",
+  "language": "EJS",
+  "archived": false
+ },
+ {
+  "name": "GRAM-PANCHAYAT-MANAGEMNT-SYSTEM",
+  "description": null,
+  "language": "PHP",
+  "archived": false
+ },
+ {
+  "name": "Differential-distinguishers-for-ASCON-permutation",
+  "description": null,
+  "language": "Jupyter Notebook",
+  "archived": false
+ },
+ {
+  "name": "BankBrain-Cloud-Ready-Microservices-Banking-Backend",
+  "description": "BankBrain is a cloud-ready microservices banking backend built with Python, FastAPI, Docker, and Kubernetes. It features multi-agent automation via MCP, mock banking APIs, and an in-memory smoke test framework to validate secure transactions, tool calls, and agent coordination.",
+  "language": "Shell",
+  "archived": false
+ },
+ {
+  "name": "Deepesh-Portfolio",
+  "description": null,
+  "language": "HTML",
+  "archived": false
+ },
+ {
+  "name": "Computer-Science-Engineering",
+  "description": null,
+  "language": "JavaScript",
+  "archived": false
+ },
+ {
+  "name": "Job-Plateform",
+  "description": null,
+  "language": "TypeScript",
+  "archived": false
+ },
+ {
+  "name": "Large-Scale-Multi-Label-Text-Classification-with-PyTorch",
+  "description": null,
+  "language": "Jupyter Notebook",
+  "archived": false
+ },
+ {
+  "name": "Machine-Learning-Model-Comparison-using-PyTorch-and-Spark",
+  "description": null,
+  "language": "Jupyter Notebook",
+  "archived": false
+ },
+ {
+  "name": "Approximate-Nearest-Neighbor-Search-Implementation-with-LSH-and-HNSW",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "UDP-Word-by-Word-File-Transfer-Client-Server-",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "TCP-File-Encryption-Client-Server",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "TaskQueue-Server-Worker",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "MiniSMTP",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "CLDP-Raw-Discovery",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Hybrid-CNN-LSTM-differential-distinguisher-for-ASCON-ACE-SIMECK-LLBC-and-future-ciphers",
+  "description": null,
+  "language": "Jupyter Notebook",
+  "archived": false
+ },
+ {
+  "name": "Cache-Aware-Performance-Optimization-using-gem5-and-RISC-V",
+  "description": null,
+  "language": "TeX",
+  "archived": false
+ },
+ {
+  "name": "High-Performance-Cache-Optimization-and-Memory-Analysis",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Speech-Emotion-Recognition-using-CNN-on-Cross-Cultural-Audio-Data",
+  "description": null,
+  "language": "Jupyter Notebook",
+  "archived": false
+ },
+ {
+  "name": "Dependency-Based-Rebuild-Simulator",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Signal-Based-Child-Process-Game",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "CPU-Scheduling-Simulation-FCFS-and-Round-Robin-",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Distributed-Sudoku-with-Processes-and-Pipes",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Leader-and-Followers-Using-Shared-Memory",
+  "description": null,
+  "language": "C++",
+  "archived": false
+ },
+ {
+  "name": "Restaurant-Simulation-Processes-Shared-Memory-Semaphores-",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Boating-Simulation-with-Threads-and-Synchronization",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Resource-Allocation-and-Deadlock-Avoidance",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Demand-Paging-Simulator-Binary-Search-Swapping-",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Virtual-Memory-Simulation-with-LRU-Style-Replacement",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Recursive-file-finder-by-extension-findall-",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "cross-encoder-early-exit-reranking",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "AI-Powered-Resume-Analyzer-Interview-Prep-Platform",
+  "description": null,
+  "language": "SCSS",
+  "archived": false
+ },
+ {
+  "name": "AI-Job-Assistant",
+  "description": null,
+  "language": "JavaScript",
+  "archived": false
+ },
+ {
+  "name": "Demand-Paging-Page-Replacement-Simulator",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Custom-Network-Transport-Protocol-with-Sliding-Window-over-UDP",
+  "description": null,
+  "language": "C",
+  "archived": false
+ },
+ {
+  "name": "Limit-Order-Book-Matching-Engine",
+  "description": null,
+  "language": "C++",
+  "archived": false
+ },
+ {
+  "name": "High-Performance-Financial-Data-Processing",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "Ask-the-Sensors",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "deepesh-singh-portfolio",
+  "description": null,
+  "language": "JavaScript",
+  "archived": false
+ },
+ {
+  "name": "Room-Aware-Few-Shot-Adaptation-for-WiFi-CSI-Activity-Recognition",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "Physics-Informed-Vibration-Fault-Diagnosis",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "Concurrent-Key-Value-Store",
+  "description": null,
+  "language": "C++",
+  "archived": false
+ },
+ {
+  "name": "Statistical-vs.-Neural-Sequence-Labeling",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "LLM-Inference-Engine",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "vLLM-vs-Transformers-Benchmark-Framework",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "Statistical-vs.-Neural-Sequence-Labeling-on-UD-English-GUM",
+  "description": null,
+  "language": "Jupyter Notebook",
+  "archived": false
+ },
+ {
+  "name": "Scalable-Big-Data-Analytics-AI-Platform",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "Agentic-AI-Powered-Financial-Data-Pipeline",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "Legal-Document-Verification",
+  "description": null,
+  "language": "Python",
+  "archived": false
+ },
+ {
+  "name": "deepesh1singh",
+  "description": null,
+  "language": "JavaScript",
+  "archived": false
+ }
+]
