@@ -192,7 +192,7 @@ def skills(mobile):
             while width(label, size) > tw - 54: size -= .5
             b += text(x + 49, ty + 28, label, size, SILVER)
         y += h + 18
-    svg(f"skills{'-m' if mobile else ''}.svg", W, y, b,
+    svg(f"skills-v2{'-m' if mobile else ''}.svg", W, y, b,
         "Technical skills. " + ". ".join(f"{t}: {', '.join(n for n, _ in it)}" for t, _, it in SKILLS))
 
 

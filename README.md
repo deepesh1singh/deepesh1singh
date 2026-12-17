@@ -26,8 +26,8 @@
 </picture>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/skills-m.svg">
-  <img src="assets/skills.svg" alt="Technical skills. Programming Languages: Python, C++, C, SQL, JavaScript, Bash. AI and Machine Learning: PyTorch, TensorFlow, scikit-learn, Hugging Face, NLP, Deep Learning. Generative AI: LLMs, RAG, LangChain, LangGraph, Agentic AI, LLM Evaluation. Backend Development: FastAPI, REST APIs, AsyncIO, Node.js, Express, PostgreSQL, MongoDB. Big Data and Infrastructure: PySpark, Apache Spark, Delta Lake, Databricks, MLflow, Docker, Git. Systems and Performance: Linux, CUDA, RISC-V, gem5, Multithreading, TCP/UDP, epoll" width="100%">
+  <source media="(max-width: 600px)" srcset="assets/skills-v2-m.svg">
+  <img src="assets/skills-v2.svg" alt="Technical skills. Programming Languages: Python, C++, C, SQL, JavaScript, Bash. AI and Machine Learning: PyTorch, TensorFlow, scikit-learn, Hugging Face, NLP, Deep Learning. Generative AI: LLMs, RAG, LangChain, LangGraph, Agentic AI, LLM Evaluation. Backend Development: FastAPI, REST APIs, AsyncIO, Node.js, Express, PostgreSQL, MongoDB. Big Data and Infrastructure: PySpark, Apache Spark, Delta Lake, Databricks, MLflow, Docker, Git. Systems and Performance: Linux, CUDA, RISC-V, gem5, Multithreading, TCP/UDP, epoll" width="100%">
 </picture>
 
 <picture>
