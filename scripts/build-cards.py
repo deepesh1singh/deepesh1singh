@@ -210,7 +210,7 @@ def project_box(repo, title, tag, color):
 
 
 HEADINGS = {"about": "About Me", "skills": "Technical Skills", "projects": "Projects",
-            "stats": "GitHub Dashboard", "cp": "Competitive Programming"}
+            "stats": "GitHub Dashboard"}
 CONTACT = [("github", "code", "GitHub", SILVER), ("linkedin", "link", "LinkedIn", BLUE),
            ("email", "mail", "Email", PURPLE), ("codeforces", "term", "Codeforces", CYAN)]
 ABOUT = [
@@ -218,16 +218,16 @@ ABOUT = [
     ("spark", "Professional Interests", "AI, Machine Learning, Deep Learning, LLMs, Backend Engineering", PURPLE),
 ]
 SKILLS = [
-    ("Programming Languages", BLUE, [("Python", "python"), ("C++", "cpp"), ("C", "c"), ("Java", "java"),
+    ("Programming Languages", BLUE, [("Python", "python"), ("C++", "cpp"), ("C", "c"),
         ("SQL", None), ("JavaScript", "javascript"), ("Bash", "bash")]),
     ("AI and Machine Learning", PURPLE, [("PyTorch", "pytorch"), ("TensorFlow", "tensorflow"), ("scikit-learn", "sklearn"),
         ("Hugging Face", "huggingface"), ("NLP", None), ("Deep Learning", None)]),
     ("Generative AI", CYAN, [("LLMs", None), ("RAG", None), ("LangChain", "langchain"), ("LangGraph", "langgraph"),
         ("Agentic AI", None), ("LLM Evaluation", None)]),
     ("Backend Development", BLUE, [("FastAPI", "fastapi"), ("REST APIs", None), ("AsyncIO", "python"), ("Node.js", "nodejs"),
-        ("Express", "express"), ("PostgreSQL", "postgresql"), ("MongoDB", "mongodb"), ("Redis", "redis")]),
+        ("Express", "express"), ("PostgreSQL", "postgresql"), ("MongoDB", "mongodb")]),
     ("Big Data and Infrastructure", CYAN, [("PySpark", "spark"), ("Apache Spark", "spark"), ("Delta Lake", None),
-        ("Databricks", "databricks"), ("MLflow", "mlflow"), ("Docker", "docker"), ("AWS", "aws"), ("Git", "git")]),
+        ("Databricks", "databricks"), ("MLflow", "mlflow"), ("Docker", "docker"), ("Git", "git")]),
     ("Systems and Performance", PURPLE, [("Linux", "linux"), ("CUDA", "nvidia"), ("RISC-V", "riscv"), ("gem5", None),
         ("Multithreading", None), ("TCP/UDP", None), ("epoll", None)]),
 ]
@@ -241,8 +241,6 @@ if __name__ == "__main__":
             heading(slug, title, m)
         cards("about", ABOUT, m, label="About Deepesh: " + "; ".join(f"{t}: {d}" for _, t, d, _c in ABOUT))
         skills(m)
-        cards("cp", [("code", "Codeforces Expert  |  1674",
-                      "Handle: Deepesh_singh\nSelect this card to open the profile.", CYAN)], m)
     for slug, ic, label, c in CONTACT:
         b = panel(3, 3, 136, 78, c, 14) + icon(ic, 51, 11, c) + text(71, 70, label, 15, WHITE, True, "middle")
         svg(f"c-{slug}.svg", 150, 92, b, label)

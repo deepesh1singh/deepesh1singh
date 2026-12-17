@@ -27,7 +27,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/skills-m.svg">
-  <img src="assets/skills.svg" alt="Technical skills. Programming Languages: Python, C++, C, Java, SQL, JavaScript, Bash. AI and Machine Learning: PyTorch, TensorFlow, scikit-learn, Hugging Face, NLP, Deep Learning. Generative AI: LLMs, RAG, LangChain, LangGraph, Agentic AI, LLM Evaluation. Backend Development: FastAPI, REST APIs, AsyncIO, Node.js, Express, PostgreSQL, MongoDB, Redis. Big Data and Infrastructure: PySpark, Apache Spark, Delta Lake, Databricks, MLflow, Docker, AWS, Git. Systems and Performance: Linux, CUDA, RISC-V, gem5, Multithreading, TCP/UDP, epoll" width="100%">
+  <img src="assets/skills.svg" alt="Technical skills. Programming Languages: Python, C++, C, SQL, JavaScript, Bash. AI and Machine Learning: PyTorch, TensorFlow, scikit-learn, Hugging Face, NLP, Deep Learning. Generative AI: LLMs, RAG, LangChain, LangGraph, Agentic AI, LLM Evaluation. Backend Development: FastAPI, REST APIs, AsyncIO, Node.js, Express, PostgreSQL, MongoDB. Big Data and Infrastructure: PySpark, Apache Spark, Delta Lake, Databricks, MLflow, Docker, Git. Systems and Performance: Linux, CUDA, RISC-V, gem5, Multithreading, TCP/UDP, epoll" width="100%">
 </picture>
 
 <picture>
@@ -140,34 +140,3 @@
   <source media="(max-width: 600px)" srcset="assets/contributions-m.svg">
   <img src="assets/contributions.svg" alt="GitHub contribution graph" width="100%">
 </picture>
-
-<details>
-<summary><b>Recent commits across repositories</b></summary>
-
-<!-- RECENT_ACTIVITY_START -->
-- **Dec 07, 2026** · [Legal Document Verification](https://github.com/deepesh1singh/Legal-Document-Verification) · [`b08dd77`](https://github.com/deepesh1singh/Legal-Document-Verification/commit/b08dd77fa6479c7bc7788c8b2d50ed761670b799) — Update README.md
-- **Dec 03, 2026** · [PromptGuard](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection) · [`5a32733`](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection/commit/5a32733068d6de6f6ccc6368c3a6a1a8cb6a51fd) — Update README.md
-- **Dec 03, 2026** · [Cross-Encoder Early Exit](https://github.com/deepesh1singh/cross-encoder-early-exit-reranking) · [`3d74201`](https://github.com/deepesh1singh/cross-encoder-early-exit-reranking/commit/3d742012f67821e87f5165c6547ba9e052e982cf) — Update README.md
-- **Dec 02, 2026** · [Legal Document Verification](https://github.com/deepesh1singh/Legal-Document-Verification) · [`8a1c042`](https://github.com/deepesh1singh/Legal-Document-Verification/commit/8a1c042ef4b4e903d1a5c2faccfa432d838d0866) — Update README.md
-- **Nov 25, 2026** · [PromptGuard](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection) · [`39082a8`](https://github.com/deepesh1singh/PromptGuard-Hybrid-ML-Based-Prompt-Injection-Detection/commit/39082a808c9c4509ff608f71c881574b2cc46a43) — Add files via upload
-- **Nov 25, 2026** · [Scalable Big Data AI Platform](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform) · [`e54987f`](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform/commit/e54987fe5b1cd7515637fa0c02f13e34fdd3b53e) — Add files via upload
-- **Nov 25, 2026** · [Scalable Big Data AI Platform](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform) · [`5f186fb`](https://github.com/deepesh1singh/Scalable-Big-Data-Analytics-AI-Platform/commit/5f186fbf1d36e9548a81ddf9105e029db3d4564d) — Update README.md
-- **Nov 06, 2026** · [LLM Inference Engine](https://github.com/deepesh1singh/LLM-Inference-Engine) · [`7af527a`](https://github.com/deepesh1singh/LLM-Inference-Engine/commit/7af527a04a406f28fd13a1686034c397b14d3d0b) — Add files via upload
-- **Nov 03, 2026** · [Concurrent Key-Value Store](https://github.com/deepesh1singh/Concurrent-Key-Value-Store) · [`ec2b35a`](https://github.com/deepesh1singh/Concurrent-Key-Value-Store/commit/ec2b35ac33dccf01c21ccbaa325adbeb4539dada) — Update README.md
-- **Sep 05, 2026** · [Financial Data Processing](https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing) · [`3023f2f`](https://github.com/deepesh1singh/High-Performance-Financial-Data-Processing/commit/3023f2f00706b496749dfa3e45d11ae2eff5f9dd) — Initial commit
-- **Sep 05, 2026** · [Limit Order Book](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine) · [`b898cfc`](https://github.com/deepesh1singh/Limit-Order-Book-Matching-Engine/commit/b898cfc387c7daa066409ac936c5e45dd9b6443b) — Initial project commit
-<!-- RECENT_ACTIVITY_END -->
-
-</details>
-
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/h-cp-m.svg">
-  <img src="assets/h-cp.svg" alt="Competitive Programming" width="100%">
-</picture>
-
-<a href="https://codeforces.com/profile/Deepesh_singh">
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/cp-m.svg">
-  <img src="assets/cp.svg" alt="Codeforces Expert, rating 1674. Open profile" width="100%">
-</picture>
-</a>
